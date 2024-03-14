@@ -17,6 +17,8 @@ if(!isloggedin() || isguestuser($USER)){
 	exit;
 }
 
+$context = context_system::instance();
+
 $concept  = optional_param('concept', '', PARAM_CLEAN);
 $courseid = optional_param('courseid', 0, PARAM_INT);
 $eid      = optional_param('eid', 0, PARAM_INT); // glossary entry id
@@ -100,6 +102,9 @@ if ($entries) {
 */
 
 //$entries = core_enrol_external::get_users_courses($USER->id);
+
+// Start setting up the page.
+$PAGE->set_context($context);
 
 $entries = enrol_get_my_courses();
 echo $OUTPUT->header();
