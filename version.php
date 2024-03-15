@@ -30,5 +30,5 @@ $plugin->version  = 2024031501;   // The (date) version of this module + 2 extra
                                   // display this version number with userdate (dev friendly)
 $plugin->requires = 2010112400;  // Requires this Moodle version - at least 2.0
 $plugin->cron     = 0;
-$plugin->release = '0.2 (Build: 2024022301)';
+$plugin->release = '0.3 (Build: 2024031501)';
 $plugin->maturity = MATURITY_BETA;
