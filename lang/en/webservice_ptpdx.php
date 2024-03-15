@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Open LMS local extras plugin.
+ * Language strings for webservice_ptpdx
  *
  * @package    webservice_ptpdx
  * @copyright  2023 Bismarck Public Schools (https://www.bismarckschools.org)
