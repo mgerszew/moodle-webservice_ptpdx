@@ -10,8 +10,8 @@ require_once('../../config.php');
 //require_once('../../../mod/glossary/lib.php');
 //require_once('../../enrol/externallib.php');
 //require_once('../../grade/report/user/externallib.php');
-require_once('../../lib/gradelib.php');
-require_once('../../lib/enrollib.php');
+require_once($CFG->libdir . '/gradelib.php');
+require_once($CFG->libdir . '/enrollib.php');
 require_once($CFG->libdir . '/filelib.php');
 
 $concept  = optional_param('concept', '', PARAM_CLEAN);
@@ -113,6 +113,10 @@ if ($entries) {
 
 //$entries = grade_item::fetch_all(array('courseid'=>$courseid));
 //$entries = gradereport_user_external::get_grade_items($courseid);
+
+// Start setting up the page.
+$PAGE->set_context($coursecontext);
+
 $courseusers = get_enrolled_users($coursecontext, '',0,'u.id, u.idnumber, u.email, u.lastname, u.firstname', null, 0, 0, true);
 $entries = grade_get_grades($courseid, $itemtype, $itemmodule, $iteminstance, array_keys($courseusers));
 //$entries->params = array($coursecontext, $courseid, $itemtype, $itemmodule, $iteminstance);

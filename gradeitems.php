@@ -9,7 +9,8 @@ define('AJAX_SCRIPT', true);
 require_once('../../config.php');
 //require_once('../../../mod/glossary/lib.php');
 //require_once('../../enrol/externallib.php');
-require_once('../../lib/grade/grade_item.php');
+require_once($CFG->libdir . '/grade/constants.php');
+require_once($CFG->libdir . '/grade/grade_item.php');
 require_once($CFG->libdir . '/filelib.php');
 
 $concept  = optional_param('concept', '', PARAM_CLEAN);
@@ -105,6 +106,9 @@ if ($entries) {
 */
 
 //$entries = core_enrol_external::get_users_courses($USER->id);
+
+// Start setting up the page.
+$PAGE->set_context($coursecontext);
 
 $entries = grade_item::fetch_all(array('courseid'=>$courseid));
 echo $OUTPUT->header();
