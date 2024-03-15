@@ -127,13 +127,25 @@ if ($entries) {
 
 // Start setting up the page.
 $PAGE->set_context($context);
+echo $OUTPUT->header();
 
 $entries = enrol_get_my_courses();
-echo $OUTPUT->header();
+
+// iterate through returned courses to check capability
+foreach ($entries as &$crs) {
+    // check if enrolled by capability
+    $crsctx = context_course::instance($crs->id);
+    $isteacher = is_enrolled($crsctx, null, 'moodle/grade:edit');
+    // build array force 1 or 0 in return
+    $canedit[$crs->id] = strval((int)$isteacher);
+    $crs->canedit = strval((int)$isteacher);
+}
+
 
 $result = new stdClass;
 $result->success = true;
 $result->entries = $entries;
+$result->editaccess = $canedit;
 
 // added callback wrapper function
 if ($callback == '-1'){
