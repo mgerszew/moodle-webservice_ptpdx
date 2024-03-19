@@ -22,7 +22,7 @@
  */
 
 $plugin->component = 'webservice_ptpdx';
-$plugin->version  = 2024031501;   // The (date) version of this module + 2 extra digital for daily versions
+$plugin->version  = 2024031502;   // The (date) version of this module + 2 extra digital for daily versions
                                   // This version number is displayed into /admin/forms.php
                                   // TODO: if ever this plugin get branched, the old branch number
                                   // will not be updated to the current date but just incremented. We will
@@ -30,5 +30,5 @@ $plugin->version  = 2024031501;   // The (date) version of this module + 2 extra
                                   // display this version number with userdate (dev friendly)
 $plugin->requires = 2010112400;  // Requires this Moodle version - at least 2.0
 $plugin->cron     = 0;
-$plugin->release = '0.3 (Build: 2024031501)';
+$plugin->release = '0.3.1 (Build: 2024031502)';
 $plugin->maturity = MATURITY_BETA;
