@@ -137,8 +137,10 @@ foreach ($entries as &$crs) {
     $crsctx = context_course::instance($crs->id);
     $isteacher = is_enrolled($crsctx, null, 'moodle/grade:edit');
     // build array force 1 or 0 in return
-    $canedit[$crs->id] = strval((int)$isteacher);
-    $crs->canedit = strval((int)$isteacher);
+    $canexport = is_enrolled($crsctx, null, 'moodle/grade:export');
+    // build array force 1 or 0 in return
+    $canedit[$crs->id] = strval((int)($isteacher or $canexport));
+    $crs->canedit = strval((int)($isteacher or $canexport));
 }
 
 
